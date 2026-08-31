@@ -1,16 +1,34 @@
 from apex.core.assistant import ApexAssistant
+from apex.system.applications import ApplicationTool
+from apex.tools.light import LightTool
+from apex.tools.volume import VolumeTool
 from apex.voice.service import VoiceService
+
+
+def build_apex():
+    assistant = ApexAssistant()
+
+    # Register Apex tools.
+    assistant.register_tool(VolumeTool())
+    assistant.register_tool(ApplicationTool())
+    assistant.register_tool(LightTool())
+
+    voice = VoiceService()
+
+    return assistant, voice
 
 
 def main() -> None:
     print("🚀 Starting Apex...\n")
 
-    assistant = ApexAssistant()
-    voice = VoiceService()
+    assistant, voice = build_apex()
 
-    voice.speak("Hello, I am Apex. How can I help you?")
+    voice.speak(
+        "Hello, I am Apex. How can I help you?"
+    )
 
     while True:
+
         print("\n🎤 Listening...")
 
         text = voice.listen_once(
@@ -24,7 +42,11 @@ def main() -> None:
 
         print(f"📝 You said: {text}")
 
-        if text.lower().strip() in {"exit", "quit", "goodbye"}:
+        if text.lower().strip() in {
+            "exit",
+            "quit",
+            "goodbye",
+        }:
             voice.speak("Goodbye.")
             break
 

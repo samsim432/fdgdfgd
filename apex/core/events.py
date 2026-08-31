@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
+from typing import Any
 
 
 class Intent(str, Enum):
@@ -15,9 +16,12 @@ class Intent(str, Enum):
 class Command:
     text: str
     intent: Intent = Intent.UNKNOWN
+    device: str | None = None
+    parameters: dict[str, Any] | None = None
 
 
 @dataclass
 class CommandResult:
     success: bool
     message: str
+    data: Any = None

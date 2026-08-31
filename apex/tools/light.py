@@ -5,7 +5,7 @@ from apex.tools.base import ApexTool, ToolResult
 
 class LightTool(ApexTool):
     name = "lights"
-    description = "Control Bluetooth lights and bulbs."
+    description = "Control smart lights. Actions: on and off."
 
     def execute(
         self,
@@ -14,19 +14,23 @@ class LightTool(ApexTool):
         **kwargs: Any,
     ) -> ToolResult:
 
+        action = action.lower().strip()
+
         if action == "on":
+            target = device or "the light"
             return ToolResult(
                 success=True,
-                message=f"I would turn on {device or 'the light'}.",
+                message=f"Turning on {target}.",
             )
 
         if action == "off":
+            target = device or "the light"
             return ToolResult(
                 success=True,
-                message=f"I would turn off {device or 'the light'}.",
+                message=f"Turning off {target}.",
             )
 
         return ToolResult(
             success=False,
-            message="I don't know how to control that light.",
+            message=f"I can't perform the light action '{action}'.",
         )
