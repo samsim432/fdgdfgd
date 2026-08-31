@@ -1,13 +1,19 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
-.env
-.DS_Store
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-dist/
-build/
-*.egg-info/
+
+# Virtual environment
+.venv/
+
+# Audio generated during development
+*.wav
+*.mp3
+*.flac
+
+# Local voice models
+models/voices/*.onnx
+models/voices/*.onnx.json
+
+# Runtime files
+recording.wav
