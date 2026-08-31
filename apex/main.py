@@ -1,22 +1,38 @@
 from apex.core.assistant import ApexAssistant
+from apex.voice.service import VoiceService
 
 
 def main() -> None:
-    assistant = ApexAssistant()
+    print("🚀 Starting Apex...\n")
 
-    print("Apex is starting...")
-    print("Type 'exit' to quit.\n")
+    assistant = ApexAssistant()
+    voice = VoiceService()
+
+    voice.speak("Hello, I am Apex. How can I help you?")
 
     while True:
-        text = input("You: ").strip()
+        print("\n🎤 Listening...")
 
-        if text.lower() == "exit":
-            print("Apex: Goodbye!")
+        text = voice.listen_once(
+            duration=5,
+            output_path="recording.wav",
+        )
+
+        if not text:
+            print("Apex: I didn't hear anything.")
+            continue
+
+        print(f"📝 You said: {text}")
+
+        if text.lower().strip() in {"exit", "quit", "goodbye"}:
+            voice.speak("Goodbye.")
             break
 
         result = assistant.process(text)
 
-        print(f"Apex: {result.message}")
+        print(f"🤖 Apex: {result.message}")
+
+        voice.speak(result.message)
 
 
 if __name__ == "__main__":
